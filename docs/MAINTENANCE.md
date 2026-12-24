@@ -27,6 +27,7 @@ All copy and links live in `src/content/profile.ts`. Edit that file, then run th
 | GitHub, email, Telegram, LinkedIn | `profile.links` | Every destination opens the intended profile. |
 | Skill groups | `skillGroups` | Group balance; no self-rated percentages. |
 | Projects | `projects` | Client work stays anonymous; `image`, `link`, and `github` are optional and only render when set. |
+| Own projects | `personalProjects` | Up to three; each needs a screenshot in `public/projects/` and a working link. Card text and buttons stay visible at 1024×768 and 360×640. |
 | Roles and measurable outcomes | `experience[].summary`, `experience[].highlights` | Two or three one-line results per role; expanded state still reachable on phones. |
 | Colleague quotes | `testimonials` | Under ~300 characters, with the person's permission. |
 | Case studies | `caseStudies` | Replace every bracketed prompt, drop `draft`, link from a project. |

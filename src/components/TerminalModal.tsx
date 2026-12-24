@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { X, Terminal as TerminalIcon, Maximize2, Minimize2, Sparkles } from "lucide-react";
 import { playKeypress, playConfirm, playSuccess, playError } from "../lib/audioEngine";
 import { haptic } from "../hooks/useHaptic";
-import { profile, projects, skillGroups } from "../content/profile";
+import { personalProjects, profile, projects, skillGroups } from "../content/profile";
 
 interface TerminalModalProps {
   isOpen: boolean;
@@ -111,7 +111,7 @@ export function TerminalModal({
             <div><span className="text-yellow-400 font-bold">help</span> - Display list of commands</div>
             <div><span className="text-yellow-400 font-bold">about</span> - Print developer bio &amp; info</div>
             <div><span className="text-yellow-400 font-bold">skills</span> - Display key technical competencies</div>
-            <div><span className="text-yellow-400 font-bold">projects</span> - Deployed Android project links</div>
+            <div><span className="text-yellow-400 font-bold">projects</span> - List deployed projects</div>
             <div><span className="text-yellow-400 font-bold">contact</span> - Retrieve contact coordinates</div>
             <div><span className="text-yellow-400 font-bold">matrix</span> - Toggle Matrix Rain Overdrive</div>
             <div><span className="text-yellow-400 font-bold">theme [green|amber|cyan]</span> - Switch phosphor HUD color</div>
@@ -144,7 +144,7 @@ export function TerminalModal({
       output = (
         <div className="text-xs md:text-sm font-mono text-gray-300 space-y-1">
           <p className="text-terminal-green font-bold">[DEPLOYED PROJECTS]</p>
-          {projects.map((project, i) => (
+          {[...projects, ...personalProjects].map((project, i) => (
             <p key={project.title}>{i + 1}. <span className="text-yellow-300 font-bold">{project.title}</span> - {project.tech.join(" + ")}</p>
           ))}
         </div>

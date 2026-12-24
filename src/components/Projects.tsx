@@ -4,6 +4,7 @@ import { playConfirm, playHover, playTick } from "../lib/audioEngine";
 import { haptic } from "../hooks/useHaptic";
 import { useCarousel } from "../hooks/useCarousel";
 import { CarouselDots } from "./CarouselDots";
+import { PROJECT_BUTTON, ProjectTitleBar, TechTags } from "./ProjectCardParts";
 import { projects, publishedCaseStudies } from "../content/profile";
 
 const caseStudySlugs = new Set(publishedCaseStudies(import.meta.env.DEV).map((study) => study.slug));
@@ -17,13 +18,6 @@ const itemVariants = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
 };
-
-const BUTTON_BASE =
-  "hacker-btn px-1 py-1 text-xs md:text-[10px] md:leading-normal glitch-hover flex items-center justify-center min-h-11 md:min-h-[30px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-green focus-visible:ring-offset-1";
-
-function slugify(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-}
 
 export function Projects() {
   const carousel = useCarousel<HTMLDivElement>();
@@ -73,17 +67,7 @@ export function Projects() {
                 onMouseEnter={playHover}
                 className="w-[85%] sm:w-[320px] md:w-auto shrink-0 snap-center md:shrink bg-gray-50 dark:bg-[#0a0a0a] border border-gray-200 dark:border-gray-800 rounded-xl flex flex-col group overflow-hidden hover:border-terminal-green/50 hover:shadow-[0_4px_20px_rgba(0,255,65,0.08)] transition-all duration-300 min-h-0"
               >
-                <div className="flex items-center gap-2 px-3 py-2 short:py-1.5 border-b border-terminal-green/20 bg-white dark:bg-[#050505] shrink-0">
-                  <span className="flex gap-1.5 shrink-0" aria-hidden="true">
-                    <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-terminal-green/80" />
-                  </span>
-                  <span className="font-mono text-[11px] text-gray-500 truncate">~/clients/{slugify(project.title)}</span>
-                  <span className="ml-auto shrink-0 font-mono text-[10px] uppercase tracking-widest text-terminal-green bg-terminal-green/10 border border-terminal-green/30 rounded px-1.5 py-0.5">
-                    {project.status}
-                  </span>
-                </div>
+                <ProjectTitleBar folder="clients" title={project.title} status={project.status} />
 
                 {project.image && (
                   <div className="block md:hidden lg:block w-full h-32 short:h-20 lg:h-24 xl:h-32 relative overflow-hidden border-b border-terminal-green/20 flex-shrink-0">
@@ -110,16 +94,7 @@ export function Projects() {
                     {project.description}
                   </p>
 
-                  <div className="flex gap-1 flex-wrap mt-auto" aria-label={`${project.title} technologies`}>
-                    {project.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="text-[11px] md:text-[10px] font-mono text-terminal-green bg-terminal-green/10 px-1.5 py-0.5 rounded border border-terminal-green/20 whitespace-nowrap"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+                  <TechTags title={project.title} tech={project.tech} />
 
                   {hasActions && (
                     <div className="flex gap-2 md:gap-1.5 pt-3 short:pt-2 flex-shrink-0">
@@ -129,7 +104,7 @@ export function Projects() {
                           aria-label={`Read case study for ${project.title}`}
                           onClick={() => { playConfirm(); haptic("confirm"); }}
                           onMouseEnter={playTick}
-                          className={`${BUTTON_BASE} flex-1`}
+                          className={`${PROJECT_BUTTON} flex-1`}
                         >
                           <FileText size={12} className="mr-1" /> Case study
                         </a>
@@ -142,7 +117,7 @@ export function Projects() {
                           aria-label={`Open ${project.title}`}
                           onClick={() => { playConfirm(); haptic("confirm"); }}
                           onMouseEnter={playTick}
-                          className={`${BUTTON_BASE} flex-1`}
+                          className={`${PROJECT_BUTTON} flex-1`}
                         >
                           <ExternalLink size={12} className="mr-1" /> Open
                         </a>
@@ -156,7 +131,7 @@ export function Projects() {
                           title={`View ${project.title} on GitHub`}
                           onClick={() => { playConfirm(); haptic("confirm"); }}
                           onMouseEnter={playTick}
-                          className={`${BUTTON_BASE} hacker-btn-alt min-w-11 md:min-w-[32px]`}
+                          className={`${PROJECT_BUTTON} hacker-btn-alt min-w-11 md:min-w-[32px]`}
                         >
                           <Github size={12} />
                         </a>

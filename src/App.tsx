@@ -11,12 +11,14 @@ import { profile, testimonials } from "./content/profile";
 
 const loadSkills = () => import("./components/Skills");
 const loadProjects = () => import("./components/Projects");
+const loadPersonalProjects = () => import("./components/PersonalProjects");
 const loadExperience = () => import("./components/Experience");
 const loadContact = () => import("./components/Contact");
 const loadTestimonials = () => import("./components/Testimonials");
 
 const Skills = lazy(() => loadSkills().then(({ Skills: Component }) => ({ default: Component })));
 const Projects = lazy(() => loadProjects().then(({ Projects: Component }) => ({ default: Component })));
+const PersonalProjects = lazy(() => loadPersonalProjects().then(({ PersonalProjects: Component }) => ({ default: Component })));
 const Experience = lazy(() => loadExperience().then(({ Experience: Component }) => ({ default: Component })));
 const Contact = lazy(() => loadContact().then(({ Contact: Component }) => ({ default: Component })));
 const Testimonials = lazy(() => loadTestimonials().then(({ Testimonials: Component }) => ({ default: Component })));
@@ -55,6 +57,7 @@ export default function App() {
     const preload = () => {
       loadSkills();
       loadProjects();
+      loadPersonalProjects();
       loadExperience();
       loadContact();
       if (hasTestimonials) loadTestimonials();
@@ -136,6 +139,7 @@ export default function App() {
             <Hero />
             <DeferredSection id="skills"><Skills /></DeferredSection>
             <DeferredSection id="projects"><Projects /></DeferredSection>
+            <DeferredSection id="personal"><PersonalProjects /></DeferredSection>
             <DeferredSection id="experience"><Experience /></DeferredSection>
             {hasTestimonials && <DeferredSection id="testimonials"><Testimonials /></DeferredSection>}
             <DeferredSection id="contact"><Contact /></DeferredSection>

@@ -18,6 +18,7 @@
 
 @custom-variant short (@media (max-width: 767px) and (max-height: 700px));
 @custom-variant compact (@media (min-width: 768px) and (max-height: 760px));
+@custom-variant landscape-phone (@media (max-height: 480px));
 
 @theme {
   --font-terminal: "VT323", monospace;

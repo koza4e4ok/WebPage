@@ -37,6 +37,25 @@ export interface Project {
   caseStudy?: string;
 }
 
+/** Own public work, shown on its own page after the client projects. */
+export interface PersonalProject {
+  title: string;
+  /** Short badge in the card header, e.g. "OPEN SOURCE". */
+  status: string;
+  /** What it is, e.g. "Open-source library". */
+  kind: string;
+  description: string;
+  tech: string[];
+  /** Real screenshot, about 800×427. */
+  image: string;
+  /** Where visitors can use it: the live product, a demo, or the repository. */
+  link: string;
+  /** Text of the link button, e.g. "Play". */
+  linkLabel: string;
+  /** OPTIONAL — public repository URL, when `link` points elsewhere. */
+  github?: string;
+}
+
 export interface Role {
   company: string;
   companyUrl: string | null;
@@ -200,6 +219,43 @@ export const projects: Project[] = [
     description:
       "Video conferencing and messaging for small businesses: WebRTC calls with up to 20 participants, real-time chat with document, audio, and video previews, incoming-call notifications, and accounts across multiple servers.",
     tech: ["Java", "WebRTC", "SignalR", "RxJava", "Realm", "MVP"],
+  },
+];
+
+export const personalProjects: PersonalProject[] = [
+  {
+    title: "Last Flame .io",
+    status: "LIVE",
+    kind: "Multiplayer browser game",
+    description:
+      "Fight monsters and other players in one arena, level up, and climb the leaderboard. Server-run matches, load-tested with 150 players.",
+    tech: ["TypeScript", "Node.js", "WebSocket", "Phaser", "SQLite"],
+    image: "/projects/last-flame-io.webp",
+    link: "https://play.kozakov.me/",
+    linkLabel: "Play",
+  },
+  {
+    title: "Orrery",
+    status: "OPEN SOURCE",
+    kind: "Calendar library",
+    description:
+      "Calendars and date pickers for Compose Multiplatform on Android, iOS, desktop, and web: date ranges, schedules, heatmaps, and lunar, Hijri, and Persian calendars.",
+    tech: ["Kotlin", "Compose Multiplatform", "Material 3", "Wasm"],
+    image: "/projects/orrery.webp",
+    link: "https://koza4e4ok.github.io/Orrery/demo/",
+    linkLabel: "Demo",
+    github: "https://github.com/koza4e4ok/Orrery",
+  },
+  {
+    title: "Russian Filter",
+    status: "OPEN SOURCE",
+    kind: "Spicetify extension",
+    description:
+      "Skips Russian songs in Spotify and dims them in track lists. Checks artist country, genre tags, and the text itself, and leaves Ukrainian music alone.",
+    tech: ["JavaScript", "Spicetify", "Wikidata", "MusicBrainz"],
+    image: "/projects/russian-filter.webp",
+    link: "https://github.com/koza4e4ok/spicetify-ru-filter",
+    linkLabel: "GitHub",
   },
 ];
 
