@@ -18,8 +18,12 @@ export interface SkillGroup {
   skills: string[];
 }
 
+/** Line drawing on a client card, since NDA projects cannot show screenshots. */
+export type ProjectGlyphName = "player" | "tablet" | "shield" | "call";
+
 export interface Project {
   title: string;
+  glyph: ProjectGlyphName;
   /** Short badge in the card header, e.g. "15M+ USERS". */
   status: string;
   /** Who the product was for; client names stay anonymous under NDA. */
@@ -35,6 +39,25 @@ export interface Project {
   github?: string;
   /** Slug of a case study in `caseStudies`; adds a "Case study" button once published. */
   caseStudy?: string;
+}
+
+/** Own public work, shown on its own page after the client projects. */
+export interface PersonalProject {
+  title: string;
+  /** Short badge in the card header, e.g. "OPEN SOURCE". */
+  status: string;
+  /** What it is, e.g. "Open-source library". */
+  kind: string;
+  description: string;
+  tech: string[];
+  /** Real screenshot, about 800×427. */
+  image: string;
+  /** Where visitors can use it: the live product, a demo, or the repository. */
+  link: string;
+  /** Text of the link button, e.g. "Play". */
+  linkLabel: string;
+  /** OPTIONAL — public repository URL, when `link` points elsewhere. */
+  github?: string;
 }
 
 export interface Role {
@@ -91,6 +114,8 @@ export const profile = {
     { value: "20", label: "max people per WebRTC call" },
     { value: "2", label: "products as team or tech lead" },
   ] as ProofPoint[],
+  /** Line under the hero buttons that leads to the personal projects. */
+  personalProjectsTeaser: "Orrery, my calendar library for Compose Multiplatform, and 2 more projects",
   links: {
     github: "https://github.com/koza4e4ok",
     email: "koza4e4ok@gmail.com",
@@ -147,11 +172,23 @@ export const skillGroups: SkillGroup[] = [
       "Sentry & Crashlytics",
     ],
   },
+  {
+    title: "BEYOND_ANDROID",
+    skills: [
+      "Kotlin Multiplatform",
+      "Compose Multiplatform",
+      "TypeScript",
+      "React & Next.js",
+      "Node.js",
+      "PostgreSQL",
+    ],
+  },
 ];
 
 export const projects: Project[] = [
   {
     title: "Media Streaming Platform",
+    glyph: "player",
     status: "15M+ USERS",
     client: "Global entertainment company",
     role: "Senior developer · Team lead",
@@ -168,6 +205,7 @@ export const projects: Project[] = [
   },
   {
     title: "Dementia Care Tablet Suite",
+    glyph: "tablet",
     status: "TECH LEAD",
     client: "US-based healthcare provider",
     role: "Tech lead",
@@ -185,6 +223,7 @@ export const projects: Project[] = [
   },
   {
     title: "Medical Therapy App",
+    glyph: "shield",
     status: "SECURE",
     client: "Healthcare client",
     role: "Android developer",
@@ -194,12 +233,50 @@ export const projects: Project[] = [
   },
   {
     title: "Secure Video Communication",
+    glyph: "call",
     status: "REAL-TIME",
     client: "European company, email-server partner",
     role: "Android developer",
     description:
       "Video conferencing and messaging for small businesses: WebRTC calls with up to 20 participants, real-time chat with document, audio, and video previews, incoming-call notifications, and accounts across multiple servers.",
     tech: ["Java", "WebRTC", "SignalR", "RxJava", "Realm", "MVP"],
+  },
+];
+
+export const personalProjects: PersonalProject[] = [
+  {
+    title: "Last Flame .io",
+    status: "LIVE",
+    kind: "Multiplayer browser game",
+    description:
+      "Fight monsters and other players in one arena, level up, and climb the leaderboard. Server-run matches, load-tested with 150 players.",
+    tech: ["TypeScript", "Node.js", "WebSocket", "Phaser", "SQLite"],
+    image: "/projects/last-flame-io.webp",
+    link: "https://play.kozakov.me/",
+    linkLabel: "Play",
+  },
+  {
+    title: "Orrery",
+    status: "OPEN SOURCE",
+    kind: "Calendar library",
+    description:
+      "Calendars and date pickers for Compose Multiplatform on Android, iOS, desktop, and web: date ranges, schedules, heatmaps, and lunar, Hijri, and Persian calendars.",
+    tech: ["Kotlin", "Compose Multiplatform", "Material 3", "Wasm"],
+    image: "/projects/orrery.webp",
+    link: "https://koza4e4ok.github.io/Orrery/demo/",
+    linkLabel: "Demo",
+    github: "https://github.com/koza4e4ok/Orrery",
+  },
+  {
+    title: "Russian Filter",
+    status: "OPEN SOURCE",
+    kind: "Spicetify extension",
+    description:
+      "Skips Russian songs in Spotify and dims them in track lists. Checks artist country, genre tags, and the text itself, and leaves Ukrainian music alone.",
+    tech: ["JavaScript", "Spicetify", "Wikidata", "MusicBrainz"],
+    image: "/projects/russian-filter.webp",
+    link: "https://github.com/koza4e4ok/spicetify-ru-filter",
+    linkLabel: "GitHub",
   },
 ];
 

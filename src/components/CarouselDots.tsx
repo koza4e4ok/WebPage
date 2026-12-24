@@ -6,6 +6,8 @@ interface CarouselDotsProps {
   active: number;
   onSelect: (index: number) => void;
   groupLabel: string;
+  /** Breakpoint at which the list stops scrolling and the dots disappear. */
+  className?: string;
 }
 
 export function CarouselDots({
@@ -13,12 +15,13 @@ export function CarouselDots({
   active,
   onSelect,
   groupLabel,
+  className = "md:hidden",
 }: CarouselDotsProps) {
   return (
     <div
       role="group"
       aria-label={groupLabel}
-      className="md:hidden flex justify-center gap-1 pt-2 short:pt-1 shrink-0"
+      className={`${className} flex justify-center gap-1 pt-2 short:pt-1 shrink-0`}
     >
       {labels.map((label, i) => {
         const isActive = i === active;

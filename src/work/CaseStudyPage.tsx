@@ -100,7 +100,7 @@ export function CaseStudyPage({ slug }: { slug: string }) {
   const study = publishedCaseStudies(import.meta.env.DEV).find((item) => item.slug === slug);
 
   return (
-    <div className="h-dvh overflow-y-auto custom-scrollbar bg-gray-100 dark:bg-[#020202] text-gray-800 dark:text-gray-300 font-mono relative selection:bg-terminal-green selection:text-black">
+    <div className="h-dvh overflow-y-auto custom-scrollbar bg-gray-100 dark:bg-[#020202] text-gray-800 dark:text-gray-300 font-mono relative selection:bg-terminal-green selection:text-white dark:selection:text-black">
       <div className="crt-overlay fixed inset-0 z-40 pointer-events-none" />
       <header className="sticky top-0 z-30 bg-white/90 dark:bg-[#050505]/90 backdrop-blur border-b border-gray-300 dark:border-[#111]">
         <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">

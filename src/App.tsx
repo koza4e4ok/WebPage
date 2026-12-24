@@ -11,12 +11,14 @@ import { profile, testimonials } from "./content/profile";
 
 const loadSkills = () => import("./components/Skills");
 const loadProjects = () => import("./components/Projects");
+const loadPersonalProjects = () => import("./components/PersonalProjects");
 const loadExperience = () => import("./components/Experience");
 const loadContact = () => import("./components/Contact");
 const loadTestimonials = () => import("./components/Testimonials");
 
 const Skills = lazy(() => loadSkills().then(({ Skills: Component }) => ({ default: Component })));
 const Projects = lazy(() => loadProjects().then(({ Projects: Component }) => ({ default: Component })));
+const PersonalProjects = lazy(() => loadPersonalProjects().then(({ PersonalProjects: Component }) => ({ default: Component })));
 const Experience = lazy(() => loadExperience().then(({ Experience: Component }) => ({ default: Component })));
 const Contact = lazy(() => loadContact().then(({ Contact: Component }) => ({ default: Component })));
 const Testimonials = lazy(() => loadTestimonials().then(({ Testimonials: Component }) => ({ default: Component })));
@@ -55,6 +57,7 @@ export default function App() {
     const preload = () => {
       loadSkills();
       loadProjects();
+      loadPersonalProjects();
       loadExperience();
       loadContact();
       if (hasTestimonials) loadTestimonials();
@@ -114,10 +117,10 @@ export default function App() {
   }, [konamiIndex]);
 
   return (
-    <div className="h-dvh w-full bg-gray-100 dark:bg-[#020202] text-gray-800 dark:text-gray-300 font-mono relative selection:bg-terminal-green selection:text-black flex flex-col overflow-hidden">
+    <div className="h-dvh w-full bg-gray-100 dark:bg-[#020202] text-gray-800 dark:text-gray-300 font-mono relative selection:bg-terminal-green selection:text-white dark:selection:text-black flex flex-col overflow-hidden">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-[100] px-4 py-2 bg-terminal-green text-black font-bold outline-none ring-2 ring-terminal-green ring-offset-2 ring-offset-white dark:ring-offset-[#020202] rounded-md transition-all"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-[100] px-4 py-2 bg-terminal-green text-white dark:text-black font-bold outline-none ring-2 ring-terminal-green ring-offset-2 ring-offset-white dark:ring-offset-[#020202] rounded-md transition-all"
       >
         Skip to main content
       </a>
@@ -136,6 +139,7 @@ export default function App() {
             <Hero />
             <DeferredSection id="skills"><Skills /></DeferredSection>
             <DeferredSection id="projects"><Projects /></DeferredSection>
+            <DeferredSection id="personal"><PersonalProjects /></DeferredSection>
             <DeferredSection id="experience"><Experience /></DeferredSection>
             {hasTestimonials && <DeferredSection id="testimonials"><Testimonials /></DeferredSection>}
             <DeferredSection id="contact"><Contact /></DeferredSection>

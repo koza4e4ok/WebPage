@@ -19,7 +19,7 @@ The visual system is intentionally expressive without making the page dependent 
 
 ## Product and interaction overview
 
-The site is structured as a focused professional narrative rather than a conventional multi-page brochure. The top navigation anchors to a hero, skills, projects, experience, and contact sequence inside a scroll-snapping terminal shell. The interaction design adds feedback selectively: terminal-style transitions, hover states, a typewriter boot sequence, restrained canvas effects, opt-in sound, and optional haptic feedback on capable devices.
+The site is structured as a focused professional narrative rather than a conventional multi-page brochure. The top navigation anchors to a hero, skills, projects, experience, and contact sequence inside a scroll-snapping terminal shell. Personal projects have their own page after the client projects and share their navigation item. The interaction design adds feedback selectively: terminal-style transitions, hover states, a typewriter boot sequence, restrained canvas effects, opt-in sound, and optional haptic feedback on capable devices.
 
 | Visitor-facing area | Purpose | Notable implementation details |
 |---|---|---|
@@ -168,7 +168,7 @@ All portfolio text and links live in one typed file, `src/content/profile.ts`. C
 
 | Update | Primary file |
 |---|---|
-| Name, title, bio, proof points, links, skills, projects, experience, testimonials, case studies | `src/content/profile.ts` |
+| Name, title, bio, proof points, links, skills, client and personal projects, experience, testimonials, case studies | `src/content/profile.ts` |
 | Section layout and presentation | `src/components/*.tsx` |
 | Case-study page layout | `src/work/CaseStudyPage.tsx` |
 | Generated pages, JSON-LD, sitemap, analytics beacon | `vite-plugins/portfolioPages.ts` |
@@ -176,6 +176,7 @@ All portfolio text and links live in one typed file, `src/content/profile.ts`. C
 | Social preview image (1200×630) | `scripts/og-image.html` → `npm run og-image` → `public/og-image.png` |
 | Global colors, typography, motion rules, and responsive polish | `src/index.css` |
 | Static CV, favicon, fonts, and domain configuration | `public/` |
+| Redirect from `/game` to play.kozakov.me | `public/game/index.html` |
 
 ### Case studies
 
@@ -186,7 +187,7 @@ Each published entry in `caseStudies` becomes a static page at `/work/<slug>/` w
 | Item | Why it matters | Recommended action |
 |---|---|---|
 | `public/avatar.webp` | The current source asset is corrupted and may not render reliably. | Replace it with a valid, optimized WebP portrait, then verify the hero at desktop and mobile widths. |
-| Project screenshots | Client projects are under NDA, so cards show a terminal header instead of screenshots. | Add `image`, `link`, or `github` to a project in `src/content/profile.ts` when a public asset exists. |
+| Project screenshots | Client projects are under NDA, so their cards show a terminal header instead of screenshots. | Add `image`, `link`, or `github` to a project in `src/content/profile.ts` when a public asset exists. |
 | Typewriter visual completion | The intentional boot sequence can increase Lighthouse Speed Index even when LCP and CLS pass. | Keep it as a brand choice, or replace it with a CSS-only reveal if a higher lab score is more important. |
 
 Operational guidance, editing routines, and troubleshooting steps are available in [docs/MAINTENANCE.md](docs/MAINTENANCE.md).

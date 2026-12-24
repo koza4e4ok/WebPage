@@ -18,17 +18,17 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="w-full h-full flex-shrink-0 snap-start snap-always p-1 sm:p-2 md:p-4 lg:p-8 compact:p-2 flex items-center justify-center"
+      className="w-full h-full flex-shrink-0 snap-start snap-always p-1 sm:p-2 md:p-4 lg:p-8 lg:max-xl:p-3 compact:p-2 flex items-center justify-center"
     >
-      <div className="w-full max-w-6xl mx-auto h-full hacker-card p-2.5 sm:p-4 md:p-8 lg:p-12 compact:p-6 flex flex-col justify-center relative z-10 overflow-hidden text-xs sm:text-sm lg:text-base">
-        <div className="max-w-4xl w-full mx-auto flex-1 flex flex-col min-h-0">
+      <div className="w-full max-w-6xl mx-auto h-full hacker-card p-2.5 sm:p-4 md:p-8 laptop:p-6 flex flex-col justify-center relative z-10 overflow-hidden text-xs sm:text-sm lg:text-base">
+        <div className="max-w-5xl w-full mx-auto flex-1 flex flex-col min-h-0">
 
           <motion.div
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="text-center mb-4 short:mb-2 sm:mb-6 lg:mb-10 compact:mb-4 shrink-0"
+            className="border-l-4 border-terminal-green pl-2.5 lg:pl-6 mb-4 short:mb-2 md:mb-6 laptop:mb-3 shrink-0"
           >
             <motion.h2 variants={itemVariants} className="text-[11px] sm:text-xs lg:text-sm font-mono text-terminal-dim uppercase tracking-widest mb-1 lg:mb-2">
               {"//"} Execution Logs

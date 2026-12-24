@@ -16,7 +16,8 @@ const NAV_LINKS = [
   { name: "CONTACT", href: "#contact", id: "contact" },
 ];
 
-const SECTION_IDS = NAV_LINKS.map((link) => link.id);
+const PERSONAL_PROJECTS_ID = "personal";
+const SECTION_IDS = [...NAV_LINKS.map((link) => link.id), PERSONAL_PROJECTS_ID];
 
 interface NavbarProps {
   onOpenTerminal?: () => void;
@@ -25,7 +26,8 @@ interface NavbarProps {
 export function Navbar({ onOpenTerminal }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [time, setTime] = useState("");
-  const activeSection = useActiveSection(SECTION_IDS);
+  const visibleSection = useActiveSection(SECTION_IDS);
+  const activeSection = visibleSection === PERSONAL_PROJECTS_ID ? "projects" : visibleSection;
 
   useEffect(() => {
     const updateTime = () =>
