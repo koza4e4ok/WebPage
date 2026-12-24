@@ -24,9 +24,10 @@ All copy and links live in `src/content/profile.ts`. Edit that file, then run th
 |---|---|---|
 | Name, title, bio, status badge, CV file | `profile` | Hero wrapping on a 360×640 phone and a 1366×650 laptop. |
 | Up to three hero figures | `profile.proofPoints` | Short values ("400k", "99.9%") and labels that fit two lines. |
+| Line under the hero buttons | `profile.personalProjectsTeaser` | Update it when `personalProjects` changes; two lines at most at 1440×790. |
 | GitHub, email, Telegram, LinkedIn | `profile.links` | Every destination opens the intended profile. |
-| Skill groups | `skillGroups` | Group balance; no self-rated percentages. |
-| Projects | `projects` | Client work stays anonymous; `image`, `link`, and `github` are optional and only render when set. |
+| Skill groups | `skillGroups` | Four groups of about six; no self-rated percentages. All of them stay visible at 360×640. |
+| Projects | `projects` | Client work stays anonymous; `glyph` picks the line drawing on the card; descriptions stay fully visible at 1440×790; `image`, `link`, and `github` are optional and only render when set. |
 | Own projects | `personalProjects` | Up to three; each needs a screenshot in `public/projects/` and a working link. Card text and buttons stay visible at 1024×768 and 360×640. |
 | Roles and measurable outcomes | `experience[].summary`, `experience[].highlights` | Two or three one-line results per role; expanded state still reachable on phones. |
 | Colleague quotes | `testimonials` | Under ~300 characters, with the person's permission. |

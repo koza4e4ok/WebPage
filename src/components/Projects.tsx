@@ -5,6 +5,7 @@ import { haptic } from "../hooks/useHaptic";
 import { useCarousel } from "../hooks/useCarousel";
 import { CarouselDots } from "./CarouselDots";
 import { PROJECT_BUTTON, ProjectTitleBar, TechTags } from "./ProjectCardParts";
+import { ProjectGlyph } from "./ProjectGlyph";
 import { projects, publishedCaseStudies } from "../content/profile";
 
 const caseStudySlugs = new Set(publishedCaseStudies(import.meta.env.DEV).map((study) => study.slug));
@@ -25,16 +26,16 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="w-full h-full flex-shrink-0 snap-start snap-always p-1 sm:p-2 md:p-4 lg:p-8 compact:p-2 flex items-center justify-center"
+      className="w-full h-full flex-shrink-0 snap-start snap-always p-1 sm:p-2 md:p-4 lg:p-8 lg:max-xl:p-3 compact:p-2 flex items-center justify-center"
     >
-      <div className="w-full max-w-6xl mx-auto h-full hacker-card p-2.5 sm:p-4 md:p-8 lg:p-12 compact:p-6 flex flex-col justify-center relative z-10 overflow-hidden">
+      <div className="w-full max-w-6xl mx-auto h-full hacker-card p-2.5 sm:p-4 md:p-6 laptop:p-5 flex flex-col justify-center relative z-10 overflow-hidden">
 
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="flex flex-col md:flex-row md:items-end justify-between mb-5 short:mb-3 md:mb-6 lg:mb-8 compact:mb-4 gap-2 lg:gap-8 w-full shrink-0"
+          className="flex flex-col md:flex-row md:items-end justify-between mb-5 short:mb-3 md:mb-5 laptop:mb-3 gap-2 lg:gap-8 w-full shrink-0"
         >
           <div className="border-l-4 border-terminal-green pl-2.5 lg:pl-6">
             <motion.h2 variants={itemVariants} className="text-[11px] sm:text-xs lg:text-sm font-mono text-terminal-dim uppercase tracking-widest mb-1 lg:mb-2">
@@ -55,7 +56,7 @@ export function Projects() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
           ref={carousel.ref}
-          className="flex md:grid md:grid-cols-2 overflow-x-auto snap-x snap-mandatory gap-3 md:gap-5 lg:gap-6 compact:gap-3 min-h-0 custom-scrollbar mobile-scrollbar-none -mx-2 px-2 md:mx-0 md:px-0"
+          className="flex md:grid md:grid-cols-2 overflow-x-auto snap-x snap-mandatory gap-3 md:gap-5 laptop:gap-3 min-h-0 custom-scrollbar mobile-scrollbar-none -mx-2 px-2 md:mx-0 md:px-0"
         >
           {projects.map((project) => {
             const hasCaseStudy = project.caseStudy !== undefined && caseStudySlugs.has(project.caseStudy);
@@ -83,14 +84,19 @@ export function Projects() {
                   </div>
                 )}
 
-                <div className="p-4 short:p-3 lg:p-5 compact:p-3 min-h-0 flex-1 flex flex-col">
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-gray-500 mb-1 truncate">{project.client}</p>
-                  <h4 className="text-xl lg:text-2xl compact:text-xl font-terminal leading-none text-gray-900 dark:text-gray-200 mb-1">
-                    {project.title}
-                  </h4>
-                  <p className="font-mono text-xs text-terminal-green mb-2 short:mb-1.5">{project.role}</p>
+                <div className="p-4 short:p-3 lg:p-5 laptop:px-4 laptop:py-3 min-h-0 flex-1 flex flex-col">
+                  <div className="flex items-start gap-3 mb-2">
+                    <div className="min-w-0 flex-1">
+                      <p className="laptop:hidden font-mono text-[11px] uppercase tracking-widest text-gray-500 mb-1 truncate">{project.client}</p>
+                      <h4 className="text-xl lg:text-2xl laptop:text-xl font-terminal leading-none text-gray-900 dark:text-gray-200 mb-1">
+                        {project.title}
+                      </h4>
+                      <p className="font-mono text-xs text-terminal-green">{project.role}</p>
+                    </div>
+                    <ProjectGlyph name={project.glyph} />
+                  </div>
 
-                  <p className="text-gray-600 dark:text-gray-400 text-[13px] md:text-xs lg:text-[13px] leading-snug font-mono mb-3 short:mb-2 compact:mb-2 short:line-clamp-6 compact:line-clamp-2">
+                  <p className="text-gray-600 dark:text-gray-400 text-[13px] md:text-xs xl:text-[13px] laptop:text-xs leading-snug laptop:leading-[1.35] font-mono mb-3 short:mb-2 laptop:mb-2 short:line-clamp-6 [@media(min-width:768px)_and_(max-height:640px)]:line-clamp-2">
                     {project.description}
                   </p>
 

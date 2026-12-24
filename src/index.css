@@ -16,16 +16,30 @@
 
 @import "tailwindcss";
 
-@custom-variant short (@media (max-width: 767px) and (max-height: 700px));
+@custom-variant short (@media (max-width: 767px) and (max-height: 780px));
+@custom-variant shortest (@media (max-width: 767px) and (max-height: 700px));
 @custom-variant compact (@media (min-width: 768px) and (max-height: 760px));
+@custom-variant laptop (@media (min-width: 768px) and (max-height: 860px));
 @custom-variant landscape-phone (@media (max-height: 480px));
 
 @theme {
   --font-terminal: "VT323", monospace;
   --font-mono: "JetBrains Mono", monospace;
-  --color-terminal-green: #009922;
-  --color-terminal-dim: #009922;
+  --color-terminal-green: #007a1c;
+  --color-terminal-dim: #007a1c;
   --color-terminal-dark: #003b00;
+}
+
+/* The same green is too dark on black and too pale on white, so each surface gets its own. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-terminal-green: #2bd45f;
+    --color-terminal-dim: #2bd45f;
+  }
+}
+.always-dark {
+  --color-terminal-green: #2bd45f;
+  --color-terminal-dim: #2bd45f;
 }
 
 @layer base {
@@ -77,11 +91,11 @@
 }
 @media (prefers-color-scheme: dark) {
   .crt-overlay {
-    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 8, 3, 0.4) 50%);
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 8, 3, 0.22) 50%);
     background-size: 100% 4px;
   }
   .crt-vignette {
-    background: radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.9) 100%);
+    background: radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.45) 100%);
   }
 }
 
@@ -130,7 +144,7 @@
 }
 
 .hacker-btn {
-  @apply px-4 sm:px-6 py-3 border border-terminal-green text-terminal-green rounded-lg bg-terminal-green/5 hover:bg-terminal-green hover:text-white uppercase tracking-widest font-bold transition-all duration-200 flex items-center justify-center gap-2 active:scale-95;
+  @apply px-4 sm:px-6 py-3 border border-terminal-green text-terminal-green rounded-lg bg-terminal-green/5 hover:bg-terminal-green hover:text-white dark:hover:text-black uppercase tracking-widest font-bold transition-all duration-200 flex items-center justify-center gap-2 active:scale-95;
   will-change: transform, background-color, box-shadow;
 }
 @media (hover: hover) {

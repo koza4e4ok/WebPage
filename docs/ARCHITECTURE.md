@@ -80,6 +80,7 @@ React’s `lazy` API defers component code until the component first renders, an
 | [`Projects.tsx`](../src/components/Projects.tsx) | Selected work, project links, and optional case-study links. | Cards adapt to optional screenshot, link, and repository fields. |
 | [`PersonalProjects.tsx`](../src/components/PersonalProjects.tsx) | Own public projects, one page after the client work. | Only the screenshot shrinks on short screens. `Navbar` highlights Projects while it is visible. |
 | [`ProjectCardParts.tsx`](../src/components/ProjectCardParts.tsx) | Title bar, technology tags, and button style shared by both project pages. | Changes affect client and personal cards. |
+| [`ProjectGlyph.tsx`](../src/components/ProjectGlyph.tsx) | Line drawing on each client card. | Purely decorative and hidden from assistive technology; add a path here for each new `ProjectGlyphName`. |
 | [`Experience.tsx`](../src/components/Experience.tsx) | Career timeline. | Timeline draw animation must retain a reduced-motion equivalent. |
 | [`Contact.tsx`](../src/components/Contact.tsx) | Direct channels and optional Web3Forms submission. | Keep labels, required attributes, and the live status region aligned with visual form changes. |
 | [`Testimonials.tsx`](../src/components/Testimonials.tsx) | Colleague quotes. | Rendered, and added to navigation, only when `testimonials` has entries. |

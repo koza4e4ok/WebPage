@@ -18,8 +18,12 @@ export interface SkillGroup {
   skills: string[];
 }
 
+/** Line drawing on a client card, since NDA projects cannot show screenshots. */
+export type ProjectGlyphName = "player" | "tablet" | "shield" | "call";
+
 export interface Project {
   title: string;
+  glyph: ProjectGlyphName;
   /** Short badge in the card header, e.g. "15M+ USERS". */
   status: string;
   /** Who the product was for; client names stay anonymous under NDA. */
@@ -110,6 +114,8 @@ export const profile = {
     { value: "20", label: "max people per WebRTC call" },
     { value: "2", label: "products as team or tech lead" },
   ] as ProofPoint[],
+  /** Line under the hero buttons that leads to the personal projects. */
+  personalProjectsTeaser: "Orrery, my calendar library for Compose Multiplatform, and 2 more projects",
   links: {
     github: "https://github.com/koza4e4ok",
     email: "koza4e4ok@gmail.com",
@@ -166,11 +172,23 @@ export const skillGroups: SkillGroup[] = [
       "Sentry & Crashlytics",
     ],
   },
+  {
+    title: "BEYOND_ANDROID",
+    skills: [
+      "Kotlin Multiplatform",
+      "Compose Multiplatform",
+      "TypeScript",
+      "React & Next.js",
+      "Node.js",
+      "PostgreSQL",
+    ],
+  },
 ];
 
 export const projects: Project[] = [
   {
     title: "Media Streaming Platform",
+    glyph: "player",
     status: "15M+ USERS",
     client: "Global entertainment company",
     role: "Senior developer · Team lead",
@@ -187,6 +205,7 @@ export const projects: Project[] = [
   },
   {
     title: "Dementia Care Tablet Suite",
+    glyph: "tablet",
     status: "TECH LEAD",
     client: "US-based healthcare provider",
     role: "Tech lead",
@@ -204,6 +223,7 @@ export const projects: Project[] = [
   },
   {
     title: "Medical Therapy App",
+    glyph: "shield",
     status: "SECURE",
     client: "Healthcare client",
     role: "Android developer",
@@ -213,6 +233,7 @@ export const projects: Project[] = [
   },
   {
     title: "Secure Video Communication",
+    glyph: "call",
     status: "REAL-TIME",
     client: "European company, email-server partner",
     role: "Android developer",

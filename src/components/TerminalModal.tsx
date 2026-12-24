@@ -276,7 +276,7 @@ export function TerminalModal({
       role="dialog"
       aria-modal="true"
       aria-label="System Terminal Easter Egg"
-      className="fixed inset-0 z-[1000] flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/80 backdrop-blur-sm transition-all cursor-pointer"
+      className="always-dark fixed inset-0 z-[1000] flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/80 backdrop-blur-sm transition-all cursor-pointer"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           playConfirm();

@@ -17,6 +17,7 @@ export function MatrixCanvas({ isOverdrive = false }: MatrixCanvasProps) {
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
 
+    const darkScheme = window.matchMedia("(prefers-color-scheme: dark)");
     let animationFrame = 0;
     let timeoutId = 0;
     let scheduled = false;
@@ -40,7 +41,7 @@ export function MatrixCanvas({ isOverdrive = false }: MatrixCanvasProps) {
     };
 
     const renderFrame = () => {
-      context.fillStyle = document.documentElement.classList.contains("dark")
+      context.fillStyle = darkScheme.matches
         ? isOverdrive ? "rgba(2,2,2,0.08)" : "rgba(2,2,2,0.18)"
         : isOverdrive ? "rgba(243,244,246,0.08)" : "rgba(243,244,246,0.18)";
       context.fillRect(0, 0, canvas.width, canvas.height);
